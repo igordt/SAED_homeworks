@@ -4,6 +4,18 @@ Homeworks for the course *Statistical Analysis of Experimental Data* (University
 
 Author: Igor Di Tota
 ---
+## Homework 08: Least-squares method, 2
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h8/h8.ipynb)
+[![Report](https://img.shields.io/badge/Report-PDF-red?logo=adobeacrobatreader)](h8/report_h8.pdf)
+
+| File | Content |
+|---|---|
+| [`h8/h8.ipynb`](h8/h8.ipynb) | Jupyter notebook |
+| [`h8/report_h8.pdf`](h8/report_h8.pdf) | PDF report |
+| [`h8/images/`](h8/images/) | Figures produced |
+
+---
 ## Homework 07: Least-squares method
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h7/h7.ipynb)

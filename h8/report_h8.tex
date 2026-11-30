@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[section]{placeins}
+\usepackage{amssymb}
+\usepackage{makeidx}
+\usepackage{sidecap}
+\usepackage{fvextra}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{appendix}
+\usepackage{comment}
+\usepackage{nicematrix}
+\usepackage{multirow}
+\usepackage{braket}
+\usepackage{graphicx}
+\usepackage{relsize}
+\usepackage{fancyhdr}
+\usepackage{cprotect}
+\usepackage{color} 
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true, 
+	linktoc=all, 
+	linkcolor=blue,
+	urlcolor=blue
+}
+\usepackage[left=2cm,right=2cm,top=1.5cm,bottom=2cm]{geometry}
+\usepackage{titling}
+\usepackage{etoolbox}
+\flushbottom
+\title{Statistical Analysis of Experimental Data\\
+	\vspace{0.2cm}
+	\large{Homework 08}}
+\vspace{-0.2cm}
+\author{Igor Di Tota}
+\date{\small \url{https://github.com/igordt/SAED_homeworks/tree/main}}
+
+\begin{document}
+\maketitle
+
+	\section*{Introduction}
+
+	This homework concerns the least-squares method for models linear in the parameters: \textit{consider the outcome of the experiment: $N = 10$ measurements generated at fixed $x_i$ from a uniform background model with Gaussian pdf ($x_i = -0.9, -0.7, \dots, 0.9$, $\mu_i = \mu = 5$, $\sigma_i = \sigma = 0.1$). Results can be compared to the background-only model and to background+signal, $\mu_b = B$ and $\mu_{b+s} = C \sin(\pi x) + D$. Estimate the probability of the fitted $C$ value deviating from zero by more than $\pm 0.12$. Verify the estimate with simulation. Hint: $\mathbb{A}$ and $\mathbb{C}_{\mathbf{a}}$ do not depend on $y_i$.}
+
+	The data are generated from the background-only model, so the true value of the signal amplitude is $C = 0$.
+	However, because of statistical fluctuations, the value of $C$ fitted to a single experiment is in general different from zero, and in some cases the data can look like a sinusoidal signal.
+	The probability of a deviation $|\hat C| > 0.12$ is therefore the probability that a background fluctuation is mistaken for a signal.
+
+	\section*{Linear least-squares fit}
+
+	Both models are linear in the parameters, $\mu(x; \mathbf{a}) = \sum_k a_k f_k(x)$, with
+	\begin{equation}
+		\begin{aligned}
+			\mu_{b+s}&: \quad \mathbf{a} = (C, D), \quad f_1(x) = \sin(\pi x), \quad f_2(x) = 1 , \\
+			\mu_{b}&: \quad \mathbf{a} = (B), \quad f_1(x) = 1 .
+		\end{aligned}
+	\end{equation}
+	The best estimates of the parameters are obtained by solving the linear system $\mathbb{A}\cdot\mathbf{a} = \mathbf{b}$, with
+	\begin{equation}
+		\mathbb{A}_{lk} = \sum_{i=1}^{N} \frac{f_l(x_i)\, f_k(x_i)}{\sigma_i^2} ,
+		\qquad
+		b_l = \sum_{i=1}^{N} \frac{f_l(x_i)\, y_i}{\sigma_i^2} ,
+		\qquad
+		\mathbf{a} = \mathbb{A}^{-1}\cdot\mathbf{b} ,
+	\end{equation}
+	and the covariance matrix of the parameters is $\mathbb{C}_{\mathbf{a}} = \mathbb{A}^{-1}$.
+
+	The matrix $\mathbb{A}$, and therefore $\mathbb{C}_{\mathbf{a}}$, depends only on the measurement points $x_i$ and on the uncertainties $\sigma_i$, but not on the measured values $y_i$.
+	The uncertainties of the fitted parameters are therefore known before the experiment is performed.
+
+	The two models are fitted separately, each with its own matrix $\mathbb{A}$.
+	For the background-only model there is a single parameter and
+	\begin{equation}
+		\mathbb{A} = \sum_{i=1}^{N} \frac{1}{\sigma_i^2} = \frac{N}{\sigma^2} ,
+		\qquad
+		\sigma(B) = \frac{\sigma}{\sqrt{N}} .
+	\end{equation}
+	For the background + signal model the two parameters $C$ and $D$ are fitted simultaneously, by minimizing a single $\chi^2(C, D)$, and
+	\begin{equation}
+		\mathbb{A} = \frac{1}{\sigma^2}
+		\begin{pmatrix}
+			\sum_i \sin^2(\pi x_i) & \sum_i \sin(\pi x_i) \\
+			\sum_i \sin(\pi x_i) & N
+		\end{pmatrix} ;
+	\end{equation}
+	the off-diagonal elements of $\mathbb{A}$ determine the correlation between $C$ and $D$.
+
+	\section*{Analytical estimate}
+
+	The measurement points are symmetric around $x = 0$ and $\sin(\pi x)$ is an odd function, therefore
+	\begin{equation}
+		\sum_{i=1}^{N} \sin(\pi x_i) = 0 .
+	\end{equation}
+	Moreover, $\sin^2(\pi x_i) = \frac{1}{2}\left(1 - \cos(2\pi x_i)\right)$, and the angles $2\pi x_i$ are $N = 10$ equally spaced values with step $0.4\pi = 2\pi/5$, covering exactly two full periods, so that $\sum_i \cos(2\pi x_i) = 0$ and
+	\begin{equation}
+		\sum_{i=1}^{N} \sin^2(\pi x_i) = \frac{N}{2} = 5 .
+	\end{equation}
+	These sums depend only on the measurement points $x_i$, which are fixed before the experiment: this is why $\mathbb{A}$ and $\mathbb{C}_{\mathbf{a}}$ can be computed before any data are collected.
+
+	Since $\sum_i \sin(\pi x_i) = 0$, the matrix $\mathbb{A}$ is diagonal: the parameters $C$ and $D$ are uncorrelated, and
+	\begin{equation}
+		\sigma(C) = \frac{\sigma}{\sqrt{\sum_i \sin^2(\pi x_i)}} = \sigma\sqrt{\frac{2}{N}} \approx 0.0447 ,
+		\qquad
+		\sigma(D) = \frac{\sigma}{\sqrt{N}} \approx 0.0316 .
+	\end{equation}
+	These results are confirmed numerically: the off-diagonal elements of $\mathbb{A}$ and $\mathbb{C}_{\mathbf{a}}$ computed in the notebook vanish within the floating-point precision (they are of order $10^{-13}$ and $10^{-19}$, respectively), and the uncertainties obtained from $\mathbb{C}_{\mathbf{a}} = \mathbb{A}^{-1}$ coincide with the analytical expressions.
+
+	Since $\mathbb{A}$ is diagonal, the solution $\mathbf{a} = \mathbb{A}^{-1}\cdot\mathbf{b}$ separates into two independent equations, $\hat C = b_1/\mathbb{A}_{11}$ and $\hat D = b_2/\mathbb{A}_{22} = \bar y$, and the estimate of the signal amplitude is a linear combination of the measurements,
+	\begin{equation}
+		\hat C = \frac{\sum_i \sin(\pi x_i)\, y_i}{\sum_i \sin^2(\pi x_i)} .
+	\end{equation}
+	Since the $y_i$ are independent Gaussian variables, $\hat C$ is exactly Gaussian, and for background-only data ($y_i \sim \mathcal{N}(\mu, \sigma)$) its expected value is
+	\begin{equation}
+		\langle \hat C \rangle = \mu \, \frac{\sum_i \sin(\pi x_i)}{\sum_i \sin^2(\pi x_i)} = 0 ,
+	\end{equation}
+	independently of the background level $\mu$. The variance is $\sigma^2(C)$, as given by $\mathbb{C}_{\mathbf{a}}$.
+
+	Since the distribution of $\hat C$ is symmetric around zero, the two tails $\hat C > C_{cut}$ and $\hat C < -C_{cut}$ have equal probability, so the probability of a deviation larger than $C_{cut} = 0.12$ in either direction is
+	\begin{equation}
+		P(|\hat C| > C_{cut}) = 2\left[1 - \Phi\!\left(\frac{C_{cut}}{\sigma(C)}\right)\right] ,
+	\end{equation}
+	where $\Phi$ is the cumulative distribution function of the standard normal distribution.
+	With $C_{cut}/\sigma(C) = 2.683$ this gives
+	\begin{equation}
+		P(|\hat C| > 0.12) = 7.290 \cdot 10^{-3} .
+	\end{equation}
+
+	\subsection*{Formulation in terms of the $\chi^2$}
+
+	The same result can be expressed in terms of the $\chi^2$.
+	Writing $s_i \equiv \sin(\pi x_i)$, the background-only fit gives $\hat B = \bar y$, which coincides with $\hat D$ since $\mathbb{A}$ is diagonal, so the minimum $\chi^2$ values of the two models are
+	\begin{equation}
+		\chi^2_{b} = \frac{1}{\sigma^2}\sum_i (y_i - \bar y)^2 ,
+		\qquad
+		\chi^2_{b+s} = \frac{1}{\sigma^2}\sum_i (y_i - \bar y - \hat C s_i)^2 .
+	\end{equation}
+	Expanding the square in $\chi^2_{b+s}$ and using $\sum_i s_i (y_i - \bar y) = \sum_i s_i y_i = \hat C \sum_i s_i^2$ (since $\sum_i s_i = 0$), the difference becomes
+	\begin{equation}
+		\Delta\chi^2 = \chi^2_{b} - \chi^2_{b+s}
+		= \frac{\hat C^2}{\sigma^2}\sum_i s_i^2
+		= \left(\frac{\hat C}{\sigma(C)}\right)^2 ,
+	\end{equation}
+	i.e. the squared distance of $\hat C$ from zero in units of its standard deviation.
+	Since $\hat C / \sigma(C) \sim \mathcal{N}(0,1)$ for background-only data, $\Delta\chi^2$ follows a $\chi^2$ distribution with one degree of freedom.
+	The condition $|\hat C| > C_{cut}$ is therefore equivalent to
+	\begin{equation}
+		\Delta\chi^2 > \left(\frac{C_{cut}}{\sigma(C)}\right)^2 = 7.2 ,
+	\end{equation}
+	and the $\chi^2$ distribution with one degree of freedom gives the same probability, $7.290 \cdot 10^{-3}$.
+
+	\section*{Monte Carlo verification}
+
+	To verify the analytical estimate, $n_{exp} = 10^6$ independent experiments are simulated.
+	In each of them the $N = 10$ values $y_i$ are drawn from $\mathcal{N}(\mu = 5, \sigma = 0.1)$, i.e. from the background-only model, and both models are fitted to the same data set.
+
+	\subsection*{Implementation}
+
+	Since the matrices $\mathbb{A}$ and $\mathbb{C}_{\mathbf{a}}$ do not depend on the $y_i$, they are computed only once, and for each experiment only the vector $\mathbf{b}$ has to be evaluated,
+	\begin{equation}
+		b_k = \sum_i \frac{f_k(x_i)\, y_i}{\sigma_i^2} ,
+		\qquad
+		\hat{\mathbf{a}} = \mathbb{C}_{\mathbf{a}} \cdot \mathbf{b} ,
+	\end{equation}
+	together with the minimum value of the $\chi^2$,
+	\begin{equation}
+		\chi^2_{\min} = \sum_i \frac{\left(y_i - \sum_k \hat a_k f_k(x_i)\right)^2}{\sigma_i^2} .
+	\end{equation}
+	All experiments are processed at once, storing them as the rows of an $n_{exp} \times N$ matrix, so that the $10^6$ fits reduce to a few matrix products.
+
+	The probability is estimated as the fraction $\hat p = n/n_{exp}$, where $n$ is the number of experiments with $|\hat C| > C_{cut}$.
+	Since $n$ follows a binomial distribution, the statistical uncertainty of this estimate is
+	\begin{equation}
+		\sigma(\hat p) = \sqrt{\frac{\hat p\,(1 - \hat p)}{n_{exp}}} .
+	\end{equation}
+
+	\subsection*{Results}
+
+	In $n = 7293$ of the $10^6$ simulated experiments the fitted amplitude exceeds the threshold, giving
+	\begin{equation}
+		P_{sim} = (7.293 \pm 0.085) \cdot 10^{-3} ,
+	\end{equation}
+	in agreement with the analytical estimate within $0.03$ standard deviations.
+	The sample mean and standard deviation of $\hat C$ and $\hat D$ also reproduce the expected values, $\langle \hat C \rangle = 0$, $\langle \hat D \rangle = \mu$, $\sigma(C) = \sigma\sqrt{2/N}$ and $\sigma(D) = \sigma/\sqrt{N}$, and their correlation is compatible with zero, as expected from the diagonal form of $\mathbb{A}$.
+	The results are summarized in Table~\ref{tab:results}.
+
+	\begin{table}[htbp]
+		\centering
+		\begin{tabular}{lcc}
+			\hline
+			Quantity & Expected & Simulated \\
+			\hline
+			$P(|\hat C| > 0.12)$ & $7.290 \cdot 10^{-3}$ & $(7.293 \pm 0.085) \cdot 10^{-3}$ \\
+			$\langle \hat C \rangle$ & 0 & $-3.9 \cdot 10^{-5}$ \\
+			$\sigma(C)$ & 0.0447 & 0.0447 \\
+			$\langle \hat D \rangle$ & 5 & 5.0000 \\
+			$\sigma(D)$ & 0.0316 & 0.0316 \\
+			$\rho(C, D)$ & 0 & $2.8 \cdot 10^{-5}$ \\
+			\hline
+		\end{tabular}
+		\caption{Comparison between the analytical predictions and the results of the simulation of $10^6$ background-only experiments. The statistical uncertainties of the simulated mean of $\hat C$ and of the correlation are about $4.5 \cdot 10^{-5}$ and $10^{-3}$, respectively.}
+		\label{tab:results}
+	\end{table}
+
+	\subsection*{Examples of fitted experiments}
+
+	Two of the simulated experiments are shown in Figure~\ref{fig:examples} together with the two fits: a typical one, with $|\hat C| < C_{cut}$, and one with $|\hat C| > C_{cut}$, in which a purely statistical fluctuation of the background mimics a sinusoidal signal.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{images/example_fits.pdf}
+		\caption{Two simulated background-only experiments with the background-only fit (dashed line) and the background + signal fit (solid line). Left: a typical experiment. Right: an experiment with $|\hat C| > C_{cut}$.}
+		\label{fig:examples}
+	\end{figure}
+
+	In the typical experiment the fitted amplitude is negligible, $\hat C = -0.003$, and the two fits are practically indistinguishable: the $\chi^2$ decreases only from $5.69$ to $5.68$, so that adding the signal term does not improve the description of the data and $\chi^2/N_{df}$ even increases, since one degree of freedom is lost.
+
+	In the second experiment the points lie mostly above the mean around $x = -0.5$ and below it around $x = +0.5$, and the fit with the signal term finds $\hat C = -0.146$, i.e. $3.3\,\sigma(C)$ from zero.
+	The $\chi^2$ decreases from $21.12$ to $10.41$, i.e. $\Delta\chi^2 = 10.7 > 7.2$, and $\chi^2/N_{df}$ goes from $2.35$ to $1.30$: judged by the fit quality alone, the data would seem to favor the presence of a signal, even though they were generated from the background-only model.
+
+	\subsection*{Distribution of the fitted signal amplitude}
+
+	To check that $\hat C$ is Gaussian, as derived analytically, its simulated distribution is compared with $\mathcal{N}(0, \sigma(C))$ in Figure~\ref{fig:C_distribution}.
+	The histogram is shown on both a linear and a logarithmic scale: the latter makes the tails visible, and the shaded regions $|\hat C| > C_{cut}$ correspond to the probability computed above.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{images/C_distribution.pdf}
+		\caption{Distribution of the fitted signal amplitude $\hat C$ in $10^6$ simulated background-only experiments, compared with the Gaussian $\mathcal{N}(0, \sigma(C))$, on a linear (left) and logarithmic (right) scale. The shaded regions correspond to $|\hat C| > C_{cut} = 0.12$.}
+		\label{fig:C_distribution}
+	\end{figure}
+
+	The simulated distribution of $\hat C$ is in excellent agreement with $\mathcal{N}(0, \sigma(C))$ over the whole range.
+	The logarithmic scale shows that the agreement holds also in the tails, i.e. in the region $|\hat C| > C_{cut}$ that determines the probability of a false signal.
+	The Gaussian distribution of $\hat C$, which is the basis of the analytical estimate, is thus confirmed.
+
+	\section*{$\Delta\chi^2$ and F-test}
+
+	The same simulated data are used to check the distributions of the $\chi^2$-based test statistics.
+	For background-only data:
+	\begin{itemize}
+		\item the improvement of the fit obtained by adding the signal term, $\Delta\chi^2 = \chi^2_b - \chi^2_{b+s} = (\hat C/\sigma(C))^2$, follows a $\chi^2$ distribution with $1$ degree of freedom, the number of additional parameters;
+		\item the minimum $\chi^2$ of the signal-plus-background fit, $\chi^2_{b+s}$, follows a $\chi^2$ distribution with $N - 2 = 8$ degrees of freedom;
+		\item the two quantities are independent, so that their ratio, each divided by its number of degrees of freedom,
+		\begin{equation}
+			F = \frac{\Delta\chi^2 / 1}{\chi^2_{b+s} / (N-2)} ,
+		\end{equation}
+		follows the Fisher distribution $F(1, N-2)$.
+	\end{itemize}
+	The F-test compares the improvement of the $\chi^2$ due to the additional parameter with the residual $\chi^2$ per degree of freedom: the signal term is considered significant only if $F$ exceeds the critical value $F_{1-\alpha}(1, N-2)$.
+	Here a significance level $\alpha = 0.05$ is used, corresponding to $F_{0.95}(1, 8) = 5.32$.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{images/chi2_F.pdf}
+		\caption{Distributions of $\Delta\chi^2$ (left), $\chi^2_{b+s}$ (center) and $F$ (right) in $10^6$ simulated background-only experiments, compared with the $\chi^2(1)$, $\chi^2(8)$ and $F(1, 8)$ distributions. The dashed lines show the threshold $\Delta\chi^2 = 7.2$, equivalent to $|\hat C| > C_{cut}$, and the critical value $F_{0.95}(1, 8)$.}
+		\label{fig:chi2_F}
+	\end{figure}
+
+	All three simulated distributions, shown in Figure~\ref{fig:chi2_F}, agree with the expected ones over several orders of magnitude.
+	$\Delta\chi^2$ follows the $\chi^2(1)$ distribution and coincides with $(\hat C/\sigma(C))^2$ within the floating-point precision (the largest difference is $2.4 \cdot 10^{-13}$); the fraction of experiments above the threshold $7.2$ is the same as that with $|\hat C| > C_{cut}$, since the two conditions select exactly the same experiments.
+	$\chi^2_{b+s}$ follows the $\chi^2(8)$ distribution, with mean $8.00$, confirming that the signal-plus-background fit has $N - 2$ degrees of freedom.
+	The ratio $F$ follows the $F(1, 8)$ distribution, and the fraction of experiments above the critical value $F_{0.95}(1, 8) = 5.32$ is $0.0502 \pm 0.0002$, consistent with the nominal significance level $\alpha = 0.05$.
+
+	\section*{Conclusions}
+
+	For a linear model the least-squares solution is obtained in a single step, and the matrices $\mathbb{A}$ and $\mathbb{C}_{\mathbf{a}} = \mathbb{A}^{-1}$ depend only on the measurement points $x_i$ and on the uncertainties $\sigma_i$, not on the measured values $y_i$.
+	For the symmetric grid $x_i = -0.9, \dots, 0.9$ the matrix $\mathbb{A}$ is diagonal, so that the parameters $C$ and $D$ are uncorrelated, with $\sigma(C) = \sigma\sqrt{2/N} = 0.0447$ and $\sigma(D) = \sigma/\sqrt{N} = 0.0316$.
+
+	For background-only data the fitted amplitude $\hat C$ is a linear combination of the Gaussian measurements and therefore follows exactly $\mathcal{N}(0, \sigma(C))$.
+	The probability that it deviates from zero by more than $C_{cut} = 0.12$, i.e. by $2.68\,\sigma(C)$, is
+	\begin{equation}
+		P(|\hat C| > 0.12) = 7.290 \cdot 10^{-3} ,
+	\end{equation}
+	equivalent to the probability that adding the signal term improves the $\chi^2$ by more than $\Delta\chi^2 = 7.2$.
+
+	The Monte Carlo simulation of $10^6$ background-only experiments gives
+	\begin{equation}
+		P_{sim} = (7.293 \pm 0.085) \cdot 10^{-3} ,
+	\end{equation}
+	in agreement with the analytical estimate within $0.03$ standard deviations.
+	The simulated distributions also confirm the other analytical predictions: $\hat C$ is Gaussian with the expected width, $\hat C$ and $\hat D$ are uncorrelated, $\Delta\chi^2$ follows a $\chi^2(1)$ distribution and coincides with $(\hat C/\sigma(C))^2$ within the floating-point precision, and $\chi^2_{b+s}$ follows a $\chi^2(8)$ distribution.
+	The F-test at the significance level $\alpha = 0.05$ rejects the background-only hypothesis in a fraction $0.0502 \pm 0.0002$ of the experiments, consistent with the nominal value.
+
+	In about $0.7\%$ of the experiments, i.e. roughly once in 137, a fit with a signal term finds an amplitude $|\hat C| > 0.12$ even though no signal is present.
+	The value of a fitted signal amplitude alone is therefore not evidence for a signal: its significance can only be assessed by comparing it with the distribution of $\hat C$ expected under the background-only hypothesis, i.e. by computing how often background fluctuations alone produce a value at least as large.
+
+
+\end{document}
+

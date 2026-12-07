@@ -4,6 +4,18 @@ Homeworks for the course *Statistical Analysis of Experimental Data* (University
 
 Author: Igor Di Tota
 ---
+## Homework 09: Systematic uncertainties
+    
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h9/h9.ipynb)
+[![Report](https://img.shields.io/badge/Report-PDF-red?logo=adobeacrobatreader)](h9/report_h9.pdf)
+
+| File | Content |
+|---|---|
+| [`h9/h9.ipynb`](h9/h9.ipynb) | Jupyter notebook |
+| [`h9/report_h9.pdf`](h9/report_h9.pdf) | PDF report |
+| [`h9/images/`](h9/images/) | Figures produced |
+
+---
 ## Homework 08: Least-squares method, 2
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h8/h8.ipynb)

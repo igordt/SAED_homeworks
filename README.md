@@ -4,6 +4,18 @@ Homeworks for the course *Statistical Analysis of Experimental Data* (University
 
 Author: Igor Di Tota
 ---
+## Homework 10: Variable distributions
+    
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h10/h10.ipynb)
+[![Report](https://img.shields.io/badge/Report-PDF-red?logo=adobeacrobatreader)](h10/report_h10.pdf)
+
+| File | Content |
+|---|---|
+| [`h10/h10.ipynb`](h10/h10.ipynb) | Jupyter notebook |
+| [`h10/report_h10.pdf`](h10/report_h10.pdf) | PDF report |
+| [`h10/images/`](h10/images/) | Figures produced |
+
+---
 ## Homework 09: Systematic uncertainties
     
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h9/h9.ipynb)

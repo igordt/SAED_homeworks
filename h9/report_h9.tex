@@ -45,4 +45,297 @@
 
 	\section*{Introduction}
 
+	This homework concerns the treatment of systematic uncertainties, as a modification of the toy model presented in the lecture: \textit{an electronic scale is used to weigh a cake with mass $M$. To do the actual measurement, we place a cake on a dish with mass $m$, so we measure $x = m + M$. We then repeat the measurement but with two (identical) dishes under the cake: $y = 2m + M$. The statistical uncertainty of each measurement is $\sigma_x = \sigma_y = \sigma$, weight $m$ of the dish is known from independent measurement with uncertainty of $\sigma_m = f \cdot \sigma$. (1) Try to guess the formula for $M$ for $f \to 0$ and $f \to \infty$. (2) Find the optimal (most precise) estimate of $M$ (for arbitrary $f$). Compare to guess (1)! (3) Find the uncertainty of the $M$ estimate. Discuss the result.}
+
+	The cake is placed on a dish of mass $m$, so that the first measurement gives
+	\begin{equation}
+		x = m + M ,
+	\end{equation}
+	and the measurement is then repeated with two identical dishes under the cake,
+	\begin{equation}
+		y = 2m + M .
+	\end{equation}
+	Both measurements have the same statistical uncertainty, $\sigma_x = \sigma_y = \sigma$, while the mass of the dish is known from an independent measurement, $m_0$, with uncertainty $\sigma_m = f \cdot \sigma$.
+
+	The uncertainty of $m$ is a systematic uncertainty of the measurement of $M$: it affects both $x$ and $y$, and therefore correlates them.
+	The problem is a modification of the toy model discussed in the lecture, $x = a + \eta$, $y = a + 2\eta$: here the parameter of interest $M$ enters both measurements with the same coefficient, while the nuisance parameter $m$ enters them with coefficients $1$ and $2$.
+
+	The aim of the exercise is:
+	\begin{enumerate}
+		\item to guess the estimate of $M$ in the limiting cases $f \to 0$ and $f \to \infty$;
+		\item to find the optimal (most precise) estimate of $M$ for arbitrary $f$ and compare it with the guesses;
+		\item to find the uncertainty of this estimate and discuss the result.
+	\end{enumerate}
+
+	\section*{Guess for the limiting cases}
+
+	Before solving the problem, the estimate of $M$ can be guessed in the two limiting cases.
+
+	\subsection*{Case $f \to 0$ (dish mass known exactly)}
+
+	If the uncertainty of the dish calibration is negligible, $m = m_0$ can be treated as an exact constant.
+	Each measurement then gives an independent estimate of the cake mass,
+	\begin{equation}
+		M_x = x - m_0 , \qquad M_y = y - 2m_0 ,
+	\end{equation}
+	both with uncertainty $\sigma$.
+	The best combination of two independent measurements with equal uncertainties is their arithmetic mean, whose variance follows from error propagation, $\sigma_M^2 = \left(\tfrac12\right)^2\sigma^2 + \left(\tfrac12\right)^2\sigma^2 = \sigma^2/2$:
+	\begin{equation}
+		\hat M_{0} = \frac{M_x + M_y}{2} = \frac{x + y - 3m_0}{2} ,
+		\qquad
+		\sigma_{M} = \frac{\sigma}{\sqrt{2}} .
+	\end{equation}
+	In this limit the second measurement is useful only to reduce the statistical uncertainty.
+
+	\subsection*{Case $f \to \infty$ (dish mass unknown)}
+
+	If the dish calibration carries no information, $m_0$ cannot be used and $m$ has to be treated as a second unknown.
+	We look for a linear combination of the two measurements, $\hat M = c_x x + c_y y$, which does not depend on the unknown $m$ and gives $M$ in the absence of fluctuations.
+	Using the expected values $E(x) = m + M$ and $E(y) = 2m + M$,
+	\begin{equation}
+		E(c_x x + c_y y) = (c_x + 2c_y)\, m + (c_x + c_y)\, M ,
+	\end{equation}
+	so that the two conditions read $c_x + 2c_y = 0$ and $c_x + c_y = 1$, with the unique solution $c_x = 2$, $c_y = -1$.
+	The uncertainty follows from error propagation, with independent $x$ and $y$:
+	\begin{equation}
+		\hat M_{\infty} = 2x - y ,
+		\qquad
+		\sigma_{M} = \sqrt{2^2 + 1^2}\;\sigma = \sqrt{5}\,\sigma .
+	\end{equation}
+	In this limit the second measurement is essential: without it, the cake mass could not be determined at all.
+	The price for not knowing the dish mass is a larger uncertainty, but this uncertainty remains finite.
+
+	For intermediate values of $f$ one expects the optimal estimate to interpolate between these two combinations, using the external calibration $m_0$ with a weight whose absolute value decreases as its uncertainty grows, and vanishes for $f \to \infty$.
+
+	\section*{Optimal estimate}
+
+	The systematic uncertainty is included in the analysis by treating the dish mass $m$ as an additional parameter of the fit, constrained by the independent calibration $m_0$.
+	The global $\chi^2$ contains the two measurements and the term corresponding to the likelihood of the calibration:
+	\begin{equation}
+		\chi^2(M, m) = \frac{(x - M - m)^2}{\sigma^2} + \frac{(y - M - 2m)^2}{\sigma^2} + \frac{(m - m_0)^2}{f^2 \sigma^2} .
+	\end{equation}
+	Introducing the normalized variation $\delta = (m - m_0)/(f\sigma)$, the last term becomes $\delta^2$, as in the general procedure presented in the lecture.
+
+	The model is linear in both parameters, so the minimum is found by setting the derivatives to zero:
+	\begin{equation}
+		\begin{aligned}
+			\frac{\partial \chi^2}{\partial M} = 0 &: \quad 2M + 3m = x + y , \\
+			\frac{\partial \chi^2}{\partial m} = 0 &: \quad 3M + \left(5 + \frac{1}{f^2}\right) m = x + 2y + \frac{m_0}{f^2} ,
+		\end{aligned}
+	\end{equation}
+	i.e.\ $\mathbb{A}\cdot\mathbf{a} = \mathbf{b}$ with $\mathbf{a} = (M, m)$ and
+	\begin{equation}
+		\mathbb{A} = \frac{1}{\sigma^2}
+		\begin{pmatrix}
+			2 & 3 \\
+			3 & 5 + 1/f^2
+		\end{pmatrix} ,
+		\qquad
+		\mathbf{b} = \frac{1}{\sigma^2}
+		\begin{pmatrix}
+			x + y \\
+			x + 2y + m_0/f^2
+		\end{pmatrix} .
+	\end{equation}
+	The calibration enters only through the term $1/f^2$ in the diagonal element of $m$ and the term $m_0/f^2$ in $\mathbf{b}$.
+
+	The solution is $\mathbf{a} = \mathbb{A}^{-1}\cdot\mathbf{b}$, with
+	\begin{equation}
+		\mathbb{A}^{-1} = \frac{\sigma^2}{1 + 2/f^2}
+		\begin{pmatrix}
+			5 + 1/f^2 & -3 \\
+			-3 & 2
+		\end{pmatrix} .
+	\end{equation}
+	The estimate of the cake mass is given by the first row of $\mathbb{A}^{-1}$ multiplied by $\mathbf{b}$:
+	\begin{equation}
+		\hat M = \frac{\left(5 + 1/f^2\right)(x + y) - 3\left(x + 2y + m_0/f^2\right)}{1 + 2/f^2} ,
+	\end{equation}
+	and, multiplying numerator and denominator by $f^2$ and collecting the terms,
+	\begin{equation}
+		\hat M = \frac{(1 + 2f^2)\, x + (1 - f^2)\, y - 3m_0}{2 + f^2}
+		\equiv w_x\, x + w_y\, y + w_m\, m_0 .
+	\end{equation}
+
+	\subsection*{Comparison with the guesses}
+
+	The two limits reproduce the guessed combinations:
+	\begin{equation}
+		f \to 0 : \quad \hat M \to \frac{x + y - 3m_0}{2} = \hat M_0 ,
+		\qquad\qquad
+		f \to \infty : \quad \hat M \to 2x - y = \hat M_\infty .
+	\end{equation}
+	Moreover, the optimal estimate is exactly a weighted combination of the two guesses for any $f$:
+	\begin{equation}
+		\hat M = \alpha\, \hat M_0 + (1 - \alpha)\, \hat M_\infty ,
+		\qquad
+		\alpha = \frac{2}{2 + f^2} .
+	\end{equation}
+	This can be verified by collecting the coefficients of the combination,
+	\begin{equation}
+		\alpha\, \hat M_0 + (1 - \alpha)\, \hat M_\infty
+		= \left(2 - \tfrac{3}{2}\alpha\right) x + \left(\tfrac{3}{2}\alpha - 1\right) y - \tfrac{3}{2}\alpha\, m_0 .
+	\end{equation}
+	The coefficient of $m_0$, which appears only in $\hat M_0$, fixes $\alpha = 2/(2 + f^2)$, and with this value the coefficients of $x$ and $y$ reproduce the weights of the optimal estimate:
+	\begin{equation}
+		\begin{aligned}
+			w_x = 2 - \tfrac{3}{2}\alpha &= \frac{1 + 2f^2}{2 + f^2} , \\
+			w_y = \tfrac{3}{2}\alpha - 1 &= \frac{1 - f^2}{2 + f^2} , \\
+			w_m = -\tfrac{3}{2}\alpha &= -\frac{3}{2 + f^2} .
+		\end{aligned}
+	\end{equation}
+
+	\subsection*{The case $f = 1$}
+
+	For $\sigma_m = \sigma$ the weight of the second measurement vanishes, $w_y = 0$, and
+	\begin{equation}
+		\hat M = x - m_0 ,
+	\end{equation}
+	so the measurement $y$ is not used at all.
+	For $f < 1$ the two measurements enter with positive weights, as in an ordinary average, while for $f > 1$ the weight of $y$ becomes negative: the estimate approaches the difference $2x - y$, in which the mass of the dish cancels.
+
+	\subsection*{Check of the weights}
+
+	The measured values fluctuate around their expected values, $E(x) = M + m$ and $E(y) = M + 2m$, where $M$ and $m$ are the true masses, and the calibration of the dish is assumed to be unbiased, $E(m_0) = m$.
+	Since the estimate is a linear combination of $x$, $y$ and $m_0$, its expected value is
+	\begin{equation}
+		E(\hat M) = w_x\, E(x) + w_y\, E(y) + w_m\, E(m_0) = (w_x + w_y)\, M + (w_x + 2 w_y + w_m)\, m .
+	\end{equation}
+	For the estimate to be unbiased and independent of the true mass of the dish, the weights have to satisfy
+	\begin{equation}
+		w_x + w_y = 1 , \qquad w_x + 2 w_y + w_m = 0 ,
+	\end{equation}
+	which holds for any $f$:
+	\begin{equation}
+		\begin{aligned}
+			w_x + w_y &= \frac{(1 + 2f^2) + (1 - f^2)}{2 + f^2} = 1 , \\
+			w_x + 2w_y + w_m &= \frac{(1 + 2f^2) + 2(1 - f^2) - 3}{2 + f^2} = 0 .
+		\end{aligned}
+	\end{equation}
+	Both conditions are also verified numerically in the notebook for several values of $f$.
+
+	\subsection*{Weights as a function of $f$}
+
+	The weights of the optimal estimate are shown in Figure~\ref{fig:weights} as a function of $f$, together with the two limiting combinations guessed above.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{images/weights.pdf}
+		\caption{Weights $w_x$, $w_y$ and $w_m$ of the optimal estimate $\hat M = w_x\, x + w_y\, y + w_m\, m_0$ as a function of $f = \sigma_m/\sigma$. The dashed lines show the limiting values $(1/2, 1/2, -3/2)$ of $\hat M_0$ for $f \to 0$ and $(2, -1, 0)$ of $\hat M_\infty$ for $f \to \infty$. The dotted lines mark $f = 1$, where $w_y = 0$, and $f = \sqrt{2}$, where $\alpha = 1/2$.}
+		\label{fig:weights}
+	\end{figure}
+
+	The figure shows the smooth transition between the two limiting combinations.
+	For $f \lesssim 0.1$ the weights are practically equal to those of $\hat M_0$, $(w_x, w_y, w_m) = (1/2, 1/2, -3/2)$: the calibration of the dish is precise enough to be used as an exact value, and the two measurements are simply averaged.
+	For $f \gtrsim 10$ the weights approach those of $\hat M_\infty$, $(2, -1, 0)$: the calibration is ignored and the mass of the dish is determined directly from the data.
+	The transition takes place for $f$ of order one, i.e.\ when the uncertainty of the calibration becomes comparable with the statistical uncertainty of a single measurement.
+
+	The weight $w_y$ changes sign at $f = 1$ (gray dotted line): for larger values of $f$ the second measurement is no longer used to reduce the statistical fluctuations, but to cancel the contribution of the poorly known dish mass.
+	At $f = \sqrt{2}$ (purple dotted line) the two guesses enter the optimal estimate with equal weights, $\alpha = 1/2$, and each weight lies exactly halfway between its two limits: $(w_x, w_y, w_m) = (5/4, -1/4, -3/4)$.
+	The weight of the calibration, $w_m = -\tfrac{3}{2}\alpha$, decreases in absolute value monotonically with $f$, as expected.
+
+	\section*{Uncertainty of the estimate}
+
+	For a model linear in the parameters, the covariance matrix of the fitted parameters is given by the inverse of the matrix $\mathbb{A}$ computed above, $\mathbb{C}_{\mathbf{a}} = \mathbb{A}^{-1}$.
+	The variance of the cake mass estimate is its first diagonal element:
+	\begin{equation}
+		\sigma_M^2 = \left(\mathbb{A}^{-1}\right)_{11} = \sigma^2\, \frac{5 + 1/f^2}{1 + 2/f^2} = \sigma^2\, \frac{1 + 5f^2}{2 + f^2} .
+	\end{equation}
+	The same result is obtained by propagating the uncertainties of $x$, $y$ and $m_0$, which are independent, through the weights of the optimal estimate:
+	\begin{equation}
+		\sigma_M^2 = \left(w_x^2 + w_y^2\right)\sigma^2 + w_m^2\, f^2 \sigma^2
+		= \sigma^2\, \frac{(1 + 2f^2)^2 + (1 - f^2)^2 + 9f^2}{(2 + f^2)^2}
+		= \sigma^2\, \frac{(1 + 5f^2)(2 + f^2)}{(2 + f^2)^2} .
+	\end{equation}
+	Subtracting the value for $f \to 0$,
+	\begin{equation}
+		\frac{1 + 5f^2}{2 + f^2} - \frac{1}{2} = \frac{2(1 + 5f^2) - (2 + f^2)}{2\,(2 + f^2)} = \frac{9f^2}{2\,(2 + f^2)} ,
+	\end{equation}
+	the result can be written as
+	\begin{equation}
+		\sigma_M = \sigma \sqrt{\frac{1}{2} + \frac{9f^2}{2\,(2 + f^2)}} ,
+	\end{equation}
+	where the first term is the purely statistical contribution and the second one is the contribution of the systematic uncertainty of the dish mass.
+
+	The two limits reproduce the uncertainties of the guessed combinations:
+	\begin{equation}
+		f \to 0 : \quad \sigma_M \to \frac{\sigma}{\sqrt{2}} ,
+		\qquad\qquad
+		f \to \infty : \quad \sigma_M \to \sqrt{5}\,\sigma ,
+	\end{equation}
+	and for $f = 1$ one finds $\sigma_M = \sqrt{2}\,\sigma$, the uncertainty of $\hat M = x - m_0$, i.e.\ $\sqrt{\sigma^2 + \sigma_m^2}$.
+
+	\subsection*{Comparison with the simplified approach}
+
+	The result can be compared with the simplified procedure discussed in the lecture for the toy model: the estimate obtained for a perfectly known dish, $\hat M_0 = (x + y - 3m_0)/2$, is kept, and the uncertainty of the calibration is only added afterwards.
+	Propagating the uncertainties with the fixed weights $(1/2, 1/2, -3/2)$ gives
+	\begin{equation}
+		\sigma_M^{\mathrm{simpl}} = \sigma \sqrt{\frac{1}{2} + \frac{9}{4} f^2} .
+	\end{equation}
+	Since $2 + f^2 > 2$, the systematic term of the optimal estimate is always smaller,
+	\begin{equation}
+		\frac{9f^2}{2\,(2 + f^2)} \le \frac{9}{4} f^2
+		\quad\Rightarrow\quad
+		\sigma_M \le \sigma_M^{\mathrm{simpl}} ,
+	\end{equation}
+	with equality only for $f \to 0$.
+	For $f \to \infty$ the simplified uncertainty grows linearly with $f$ and diverges, while the uncertainty of the optimal estimate saturates at $\sqrt{5}\,\sigma$.
+	The two uncertainties are compared in Figure~\ref{fig:uncertainty} and, for representative values of $f$, in Table~\ref{tab:uncertainty}.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{images/uncertainty.pdf}
+		\caption{Uncertainty of the cake mass estimate, in units of $\sigma$, as a function of $f = \sigma_m/\sigma$, for the optimal estimate (red) and for the simplified approach (blue). The dashed lines show the limits $\sigma/\sqrt{2}$ for $f \to 0$ and $\sqrt{5}\,\sigma$ for $f \to \infty$; the point marks $\sigma_M = \sqrt{2}\,\sigma$ at $f = 1$.}
+		\label{fig:uncertainty}
+	\end{figure}
+
+	\begin{table}[htbp]
+		\centering
+		\begin{tabular}{cccc}
+			\hline
+			$f$ & $\sigma_M/\sigma$ & $\sigma_M^{\mathrm{simpl}}/\sigma$ & $\sigma_M^{\mathrm{simpl}}/\sigma_M$ \\
+			\hline
+			0.01 & 0.7073 & 0.7073 & 1.000 \\
+			0.1 & 0.7228 & 0.7228 & 1.000 \\
+			0.5 & 1.0000 & 1.0308 & 1.031 \\
+			1 & 1.4142 & 1.6583 & 1.173 \\
+			2 & 1.8708 & 3.0822 & 1.648 \\
+			10 & 2.2163 & 15.0167 & 6.776 \\
+			100 & 2.2359 & 150.0017 & 67.089 \\
+			\hline
+		\end{tabular}
+		\caption{Uncertainty of the optimal estimate and of the simplified approach, in units of $\sigma$, for representative values of $f$.}
+		\label{tab:uncertainty}
+	\end{table}
+
+	For $f \lesssim 0.1$ the two curves coincide with the statistical limit $\sigma/\sqrt{2}$: the dish calibration is much more precise than the scale, and the way it is included in the analysis does not matter.
+	For larger $f$ the two approaches separate quickly: the simplified uncertainty is larger by $3\%$ at $f = 0.5$, by $17\%$ at $f = 1$, by $65\%$ at $f = 2$, and by a factor of about $7$ at $f = 10$.
+
+	The simplified approach keeps the weight $-3/2$ of the calibration $m_0$ even when the calibration is poor, so that its uncertainty is propagated to the result in full.
+	The optimal estimate, instead, adapts its weights: since $E(y - x) = m$, the data themselves measure the dish mass with uncertainty $\sqrt{2}\,\sigma$, and for $f > \sqrt{2}$ ($\alpha < 1/2$) the fit relies more on this internal determination than on the calibration.
+	This is why the uncertainty of the optimal estimate cannot exceed $\sqrt{5}\,\sigma$.
+
+	The price for the systematic uncertainty is therefore limited: in the worst case the uncertainty of $M$ is $\sqrt{5}\,\sigma / (\sigma/\sqrt{2}) = \sqrt{10} \approx 3.2$ times larger than for a perfectly known dish.
+	This is possible only because the second measurement, with two dishes, depends on $m$ differently than the first one.
+	With a single measurement, $\hat M = x - m_0$, the uncertainty $\sigma\sqrt{1 + f^2}$ would grow without limit, as for the simplified approach.
+
+	\section*{Conclusions}
+
+	The systematic uncertainty of the dish mass was included in the analysis by treating $m$ as an additional parameter of the fit, constrained by the independent calibration $m_0$ through the term $(m - m_0)^2/(f^2\sigma^2)$ in the global $\chi^2$.
+	Since the model is linear, the fit gives a closed-form optimal estimate,
+	\begin{equation}
+		\hat M = \frac{(1 + 2f^2)\, x + (1 - f^2)\, y - 3m_0}{2 + f^2} ,
+		\qquad
+		\sigma_M = \sigma \sqrt{\frac{1 + 5f^2}{2 + f^2}} ,
+	\end{equation}
+	which is unbiased and independent of the true mass of the dish for any $f$.
+
+	The estimate reproduces the two guessed limits: the average $\hat M_0 = (x + y - 3m_0)/2$, with $\sigma_M = \sigma/\sqrt{2}$, for a perfectly known dish ($f \to 0$), and the combination $\hat M_\infty = 2x - y$, in which $m$ cancels, with $\sigma_M = \sqrt{5}\,\sigma$, for an unknown dish ($f \to \infty$).
+	For any $f$ it is exactly a weighted combination of the two, $\hat M = \alpha\, \hat M_0 + (1 - \alpha)\, \hat M_\infty$ with $\alpha = 2/(2 + f^2)$, and the transition takes place for $f$ of order one.
+	For $f = 1$ the second measurement is not used and $\hat M = x - m_0$, while for $f > 1$ it enters with a negative weight, to cancel the contribution of the dish mass.
+
+	The uncertainty of the optimal estimate is always smaller than the one obtained with the simplified approach, in which the estimate for a perfectly known dish is kept and the calibration uncertainty is added afterwards.
+	The difference becomes large for a poorly known dish: the simplified uncertainty grows linearly with $f$, while the optimal one saturates at $\sqrt{5}\,\sigma$, because the two measurements themselves determine the dish mass.
+	As in the toy model discussed in the lecture, including the systematic effect directly in the fit, rather than adding its uncertainty to the result, gives the most precise estimate and prevents the systematic uncertainty from growing without limit.
+
 \end{document}

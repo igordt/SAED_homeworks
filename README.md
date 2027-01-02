@@ -4,6 +4,18 @@ Homeworks for the course *Statistical Analysis of Experimental Data* (University
 
 Author: Igor Di Tota
 ---
+## Homework 11: Hypothesis testing
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h11/h11.ipynb)
+[![Report](https://img.shields.io/badge/Report-PDF-red?logo=adobeacrobatreader)](h11/report_h11.pdf)
+
+| File | Content |
+|---|---|
+| [`h11/h11.ipynb`](h11/h11.ipynb) | Jupyter notebook |
+| [`h11/report_h11.pdf`](h11/report_h11.pdf) | PDF report |
+| [`h11/images/`](h11/images/) | Figures produced |
+
+---
 ## Homework 10: Variable distributions
     
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/igordt/SAED_homeworks/blob/main/h10/h10.ipynb)

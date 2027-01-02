@@ -45,4 +45,148 @@
 
 	\section*{Introduction}
 
+	This homework concerns the fit of a variable distribution with the unbinned likelihood method: \textit{100 events were measured in the electron scattering experiment.
+	Assuming that the expected distribution corresponds to the Cauchy distribution, $p(x; a) = \frac{a}{\pi} \cdot \frac{1}{1 + (a\,x)^2}$, use the unbinned likelihood method to extract value of parameter $a$.}
+
+	In an electron scattering experiment, $N = 100$ events were measured.
+	The expected distribution of the measured variable $x$ corresponds to the Cauchy distribution:
+	\begin{equation}
+		p(x; a) = \frac{a}{\pi} \cdot \frac{1}{1 + (a\,x)^2} ,
+	\end{equation}
+	where $a$ is the only parameter.
+
+	The model parameter is extracted from the distribution of the measured $x$ values.
+	A histogram is needed to visualize the data, but not to extract the parameter: this can be done directly from the data, with the unbinned likelihood method.
+	The likelihood of the data set is calculated from single events,
+	\begin{equation}
+		\ell = \sum_{i=1}^{N} \ln p(x_i; a) ,
+	\end{equation}
+	where the sum runs over all collected events.
+
+	The aim of the exercise is to use the unbinned likelihood method to extract the value of the parameter $a$.
+
+	\section*{Measured distribution}
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{images/data.pdf}
+		\caption{Distribution of the $N = 100$ measured $x$ values, in bins of width $\Delta x = 1$, with the number of events per bin in logarithmic scale. The histogram range, $[-125, 55]$, contains all the measured events.}
+		\label{fig:data}
+	\end{figure}
+
+	Figure~\ref{fig:data} shows the distribution of all the measured events.
+
+	Most of the events are concentrated in a narrow peak around $x = 0$, while a few isolated events are found very far from it, down to $x \approx -123$ and up to $x \approx 53$, as expected for the Cauchy distribution.
+
+	Far from the peak most of the bins are empty and the others contain only one or two events.
+	The $\chi^2$ method is not suitable for such small numbers of events, and the result of a binned fit could depend on the binning used.
+	The unbinned likelihood method avoids both problems, since it uses directly the measured values $x_i$.
+
+	\section*{The unbinned likelihood}
+
+	For the Cauchy distribution, the log-likelihood of the data set is
+	\begin{equation}
+		\ell(a) = \sum_{i=1}^{N} \ln p(x_i; a) = N \ln a - N \ln \pi - \sum_{i=1}^{N} \ln\left(1 + a^2 x_i^2\right) .
+	\end{equation}
+	The best estimate of $a$ corresponds to the maximum of $\ell(a)$:
+	\begin{equation}
+		\frac{\partial \ell}{\partial a} = \frac{N}{a} - \sum_{i=1}^{N} \frac{2 a x_i^2}{1 + a^2 x_i^2} = 0 .
+	\end{equation}
+	This equation cannot be solved analytically for $a$, so the maximum has to be found with an iterative procedure.
+
+	Starting from an initial guess $a_0$, the estimate is improved at each step,
+	\begin{equation}
+		a_1 = a_0 + \mathbb{A}^{-1} b ,
+	\end{equation}
+	where $b$ and $\mathbb{A}$ are obtained from the first and second derivatives of the log-likelihood.
+	The contribution of a single event to the first derivative is
+	\begin{equation}
+		\frac{1}{p_i} \frac{\partial p_i}{\partial a}
+		= \frac{1}{a} - \frac{2 a x_i^2}{1 + a^2 x_i^2}
+		= \frac{1}{a} \cdot \frac{1 - a^2 x_i^2}{1 + a^2 x_i^2} ,
+		\qquad p_i = p(x_i; a) ,
+	\end{equation}
+	so that
+	\begin{equation}
+		b = \frac{\partial \ell}{\partial a} = \sum_{i=1}^{N} \frac{1}{p_i} \frac{\partial p_i}{\partial a}
+		= \frac{1}{a} \sum_{i=1}^{N} \frac{1 - a^2 x_i^2}{1 + a^2 x_i^2} .
+	\end{equation}
+	The second derivative of the log-likelihood is obtained by differentiating $b$ once more:
+	\begin{equation}
+		\frac{\partial^2 \ell}{\partial a^2}
+		= \sum_{i=1}^{N} \frac{\partial}{\partial a}\left(\frac{1}{p_i} \frac{\partial p_i}{\partial a}\right)
+		= -\sum_{i=1}^{N} \frac{1}{p_i^2} \left(\frac{\partial p_i}{\partial a}\right)^2
+		+ \sum_{i=1}^{N} \frac{1}{p_i} \frac{\partial^2 p_i}{\partial a^2} .
+	\end{equation}
+	The second term has zero expected value, because the events are distributed according to $p$ itself and the distribution is normalized for any value of $a$:
+	\begin{equation}
+		E\left(\frac{1}{p} \frac{\partial^2 p}{\partial a^2}\right)
+		= \int \frac{1}{p} \frac{\partial^2 p}{\partial a^2}\; p \, dx
+		= \frac{\partial^2}{\partial a^2} \int p \, dx
+		= \frac{\partial^2}{\partial a^2}\, 1 = 0 .
+	\end{equation}
+	For a large number of events it is therefore small compared to the first term, which is a sum of positive contributions, and it can be neglected:
+	\begin{equation}
+		\mathbb{A} = -\frac{\partial^2 \ell}{\partial a^2} \approx \sum_{i=1}^{N} \frac{1}{p_i^2} \left(\frac{\partial p_i}{\partial a}\right)^2
+		= \frac{1}{a^2} \sum_{i=1}^{N} \left(\frac{1 - a^2 x_i^2}{1 + a^2 x_i^2}\right)^2 .
+	\end{equation}
+	With this approximation only the first derivatives of $p_i$ are needed, and $\mathbb{A}$ is always positive.
+
+	The procedure is repeated until the variation of $a$, $\delta = \mathbb{A}^{-1} b$, is smaller than $10^{-6}$, which is negligible compared to the uncertainty.
+	The uncertainty of the result is $\sigma_a = \sqrt{\mathbb{A}^{-1}}$, calculated at the maximum.
+
+	\section*{Result of the fit}
+
+	\begin{table}[htbp]
+		\centering
+		\begin{tabular}{cccc}
+			\hline
+			Step & $a$ & $\delta$ & $\ell(a)$ \\
+			\hline
+			0 & 1.000000 & -- & $-290.598946$ \\
+			1 & 0.774782 & $-2.25 \cdot 10^{-1}$ & $-288.977680$ \\
+			2 & 0.769882 & $-4.90 \cdot 10^{-3}$ & $-288.976552$ \\
+			3 & 0.769500 & $-3.82 \cdot 10^{-4}$ & $-288.976545$ \\
+			4 & 0.769470 & $-3.06 \cdot 10^{-5}$ & $-288.976545$ \\
+			5 & 0.769467 & $-2.45 \cdot 10^{-6}$ & $-288.976545$ \\
+			6 & 0.769467 & $-1.97 \cdot 10^{-7}$ & $-288.976545$ \\
+			\hline
+		\end{tabular}
+		\caption{Steps of the iterative fit: value of the parameter $a$, variation $\delta = \mathbb{A}^{-1} b$ with respect to the previous step, and log-likelihood $\ell(a)$. The procedure stops when $|\delta| < 10^{-6}$.}
+		\label{tab:fit}
+	\end{table}
+
+	The iterative fit converges in a few steps (Table~\ref{tab:fit}): the first one already brings $a$ from the initial guess $a_0 = 1$ to $0.775$, very close to the final value, and the log-likelihood increases until the maximum is reached.
+	The result is
+	\begin{equation}
+		a = 0.769 \pm 0.107 .
+	\end{equation}
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{images/fit.pdf}
+		\caption{Distribution of the measured $x$ values (blue) compared with the result of the unbinned log-likelihood fit (red), $N\, \Delta x\; p(x; a)$ with $a = 0.769$ and $\Delta x = 1$, i.e.\ the expected number of events per bin.}
+		\label{fig:fit}
+	\end{figure}
+
+	Figure~\ref{fig:fit} compares the data with the fitted distribution, $N\, \Delta x\; p(x; a)$, where $\Delta x = 1$ is the bin width: the curve gives the expected number of events per bin.
+	The histogram is used only for this comparison, since the fit does not depend on the binning.
+
+	The curve describes well the peak around $x = 0$.
+	Far from the peak the expected number of events per bin is much smaller than one: most of the bins are therefore empty, and the few bins with events lie above the curve.
+
+	\section*{Conclusions}
+
+	The parameter $a$ of the Cauchy distribution was extracted from $N = 100$ measured events with the unbinned likelihood method.
+	The maximum of the log-likelihood was found with an iterative procedure, and the uncertainty was obtained from the approximated second derivative at the maximum:
+	\begin{equation}
+		a = 0.769 \pm 0.107 ,
+	\end{equation}
+	which corresponds to a relative uncertainty of about $14\%$.
+
+	The unbinned likelihood method is well suited to this data set, since the number of events is small and, due to the long tails of the Cauchy distribution, most of the bins of the histogram are empty.
+	Since the likelihood is calculated from single events, all of them are used in the fit, including those far from the peak, and the result does not depend on the choice of the binning.
+
+	The fitted distribution describes well the peak of the measured distribution, and the few events far from it are expected from its long tails.
+
 \end{document}
